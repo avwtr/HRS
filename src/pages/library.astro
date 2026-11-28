@@ -1,24 +1,11 @@
 ---
 import PageLayout from '../layouts/PageLayout.astro';
-import RuledList from '../components/RuledList.astro';
-import { writing, shelves } from '../data/library';
+import { shelves } from '../data/library';
 ---
 <PageLayout title="Library">
   <section class="stack">
     <h1 class="h1 bl">Library</h1>
-    <p class="lede">Our own writing, and a selection from the books and papers we keep. Most of them are on the shelves at the lab.</p>
-  </section>
-
-  <section class="stack">
-    <h2 class="h2 bl">Our writing</h2>
-    <RuledList>
-      {writing.map((w) => (
-        <li>
-          <span class="when">{w.kind}</span>
-          <span><a class="u" href={w.href}>{w.title}</a><br /><span class="sub">{w.by}</span></span>
-        </li>
-      ))}
-    </RuledList>
+    <p class="lede">A selection from the books and papers we keep. Most of them are on the shelves at the lab. For our own writing, see <a class="u" href="/works">Works</a>.</p>
   </section>
 
   <section class="stack">

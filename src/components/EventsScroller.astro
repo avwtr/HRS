@@ -1,0 +1,108 @@
+---
+/* Events as a horizontal row on the home page, newest first. Scrolls by touch, trackpad, keys or the arrows. */
+import { events } from '../data/events';
+---
+<section id="events" class="events" aria-labelledby="events-h">
+  <div class="top">
+    <div class="intro">
+      <h2 id="events-h" class="bl">Events</h2>
+      <p>Gatherings at the lab, and talks wherever people are asking how science should work. We also host weekly meetups and work sessions in Norfolk.</p>
+    </div>
+    <div class="arrows">
+      <button type="button" data-dir="-1" aria-label="Earlier in the list" disabled>
+        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+      </button>
+      <button type="button" data-dir="1" aria-label="Further along the list">
+        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+      </button>
+    </div>
+  </div>
+  <ul class="row" tabindex="0" aria-label="Events, newest first">
+    {events.map((e) => (
+      <li>
+        <span class="when">{e.when}</span>
+        <span class="title bl">{e.title}</span>
+        <span class="detail">{e.detail}</span>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.events').forEach((section) => {
+    const row = section.querySelector<HTMLElement>('.row')!;
+    const [prev, next] = section.querySelectorAll<HTMLButtonElement>('[data-dir]');
+    const update = () => {
+      prev.disabled = row.scrollLeft <= 2;
+      next.disabled = row.scrollLeft + row.clientWidth >= row.scrollWidth - 2;
+    };
+    section.querySelectorAll<HTMLButtonElement>('[data-dir]').forEach((b) =>
+      b.addEventListener('click', () => row.scrollBy({ left: Number(b.dataset.dir) * row.clientWidth * 0.8, behavior: 'smooth' })),
+    );
+    row.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  });
+</script>
+
+<style>
+  .events { display: flex; flex-direction: column; gap: 22px; scroll-margin-top: 24px; }
+  .top { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
+  .intro { display: flex; flex-direction: column; gap: 8px; max-width: 34em; }
+  h2 { margin: 0; font-size: 34px; font-weight: 400; line-height: 1.1; }
+  .intro p { margin: 0; font-size: 19px; line-height: 1.55; color: var(--ink-soft); }
+
+  .arrows { display: flex; gap: 8px; flex: none; }
+  .arrows button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    color: var(--ink);
+    background: transparent;
+    border: 1px solid var(--rule-strong);
+    border-radius: 50%;
+    cursor: pointer;
+  }
+  .arrows button:hover:not(:disabled) { background: var(--field); border-color: var(--field); color: var(--on-field); }
+  .arrows button:disabled { opacity: .35; cursor: default; }
+  .arrows button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+  .row {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(260px, 300px);
+    margin: 0;
+    padding: 0 0 14px;
+    list-style: none;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+    scrollbar-color: var(--rule-strong) transparent;
+  }
+  .row:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+  li {
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 4px 24px 4px 20px;
+    border-left: 1px solid var(--rule-strong);
+  }
+  .when { font-style: italic; font-size: 16px; color: var(--ink-soft); }
+  .title { font-size: 23px; line-height: 1.2; color: var(--ink); }
+  .detail { font-size: 17px; line-height: 1.5; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .row { scroll-behavior: auto; }
+  }
+  @container (max-width: 760px) {
+    .arrows { display: none; }
+    h2 { font-size: 28px; }
+    .intro p { font-size: 17px; }
+    .row { grid-auto-columns: 78%; }
+  }
+</style>

@@ -1,10 +1,3 @@
-export const writing = [
-  { kind: 'Essay', title: 'An Attack on the Spirit of Knowledge', by: 'Alexander Vawter', href: 'https://www.heterodoxresearch.org/publications/an-attack-on-the-spirit-of-knowledge.pdf' },
-  { kind: 'Paper', title: 'Something Hidden in the Scientific Process', by: 'Zachary Lubick and Alexander Vawter', href: 'https://www.heterodoxresearch.org/publications/something-hidden-in-the-scientific-process.pdf' },
-  { kind: 'Newsletter', title: 'AI in Science and Questions to Ponder', by: 'Heterodox Research Society', href: 'https://www.heterodoxresearch.org/publications/ai-in-science-and-questions-to-ponder.pdf' },
-  { kind: 'Video', title: 'Science is an Anarchic Enterprise', by: 'On the founding essay', href: 'https://www.youtube.com/watch?v=Gaj-9Zbpoog' },
-];
-
 export const shelves = [
   { title: 'Against Method', author: 'Paul Feyerabend' },
   { title: 'A Brief History of the Royal Society', author: 'E. N. da C. Andrade' },

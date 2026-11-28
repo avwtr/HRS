@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import HomeHeader from '../components/HomeHeader.astro';
 import NewsletterForm from '../components/NewsletterForm.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+import EventsScroller from '../components/EventsScroller.astro';
 import { site } from '../data/site';
 ---
 <BaseLayout>
@@ -27,6 +28,8 @@ import { site } from '../data/site';
       </figure>
       <p class="copy">Our philosophy and science lab is in Downtown Norfolk, Virginia. <a class="ink-link" href={`mailto:${site.email}`}>Come visit us.</a></p>
     </section>
+
+    <EventsScroller />
 
     <footer class="home-foot">
       <NewsletterForm />
