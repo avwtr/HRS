@@ -29,6 +29,6 @@ export const nav: NavItem[] = [
   { label: 'About', href: '/about', column: '/images/column-about.png' },
   { label: 'Research', href: '/research', column: '/images/column-research.png', children: researchPages },
   { label: 'Works', href: '/works', column: '/images/column-works.png' },
-  { label: 'Library', href: '/library', column: '/images/column-library.png' },
+  { label: 'Shop', href: 'https://shop.heterodoxlabs.com', column: '/images/column-shop.png' },
   { label: 'Patronage', href: '/patronage', column: '/images/column-patronage.png' },
 ];

@@ -28,7 +28,7 @@ const current = Astro.url.pathname.replace(/\/$/, '') || '/';
     <ul>
       {items.map((item) => (
         <li>
-          <a class="bl" href={item.href} aria-current={current === item.href ? 'page' : undefined}>{item.label}</a>
+          <a class="sc" href={item.href} aria-current={current === item.href ? 'page' : undefined}>{item.label}</a>
         </li>
       ))}
     </ul>

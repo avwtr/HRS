@@ -2,7 +2,7 @@
  * Everything the Society produces, grouped by kind on the Works page.
  * Add new items to `works`; a kind with no items is left off the page.
  */
-export type WorkKind = 'essay' | 'preprint' | 'video' | 'newsletter';
+export type WorkKind = 'essay' | 'preprint' | 'video' | 'newsletter' | 'reading';
 
 export interface Work {
   kind: WorkKind;
@@ -19,6 +19,7 @@ export const kinds: { kind: WorkKind; heading: string }[] = [
   { kind: 'preprint', heading: 'Preprints and papers' },
   { kind: 'video', heading: 'Videos' },
   { kind: 'newsletter', heading: 'Newsletters' },
+  { kind: 'reading', heading: 'Reading list' },
 ];
 
 export const works: Work[] = [
@@ -27,4 +28,6 @@ export const works: Work[] = [
   { kind: 'preprint', title: 'Something Hidden in the Scientific Process', by: 'Zachary Lubick and Alexander Vawter', href: 'https://www.heterodoxresearch.org/publications/something-hidden-in-the-scientific-process.pdf' },
   { kind: 'video', title: 'Science is an Anarchic Enterprise', by: 'On the founding essay', href: 'https://www.youtube.com/watch?v=Gaj-9Zbpoog' },
   { kind: 'newsletter', title: 'AI in Science and Questions to Ponder', by: 'Heterodox Research Society', href: 'https://www.heterodoxresearch.org/publications/ai-in-science-and-questions-to-ponder.pdf' },
+  // Placeholder: replace public/works/hrs-reading-list.pdf with the real list.
+  { kind: 'reading', title: 'Reading List', by: 'Heterodox Research Society', href: '/works/hrs-reading-list.pdf', note: 'Placeholder, PDF' },
 ];

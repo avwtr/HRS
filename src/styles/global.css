@@ -15,6 +15,7 @@
 
   --font-body: 'IM Fell English', Georgia, serif;
   --font-blackletter: 'UnifrakturMaguntia', 'IM Fell English', serif;
+  --font-caps: 'IM Fell English SC', 'IM Fell English', Georgia, serif;
 }
 
 html { background: var(--ground); }
@@ -34,6 +35,9 @@ a:hover { color: var(--field); }
 
 /* Blackletter display face */
 .bl { font-family: var(--font-blackletter); font-weight: 400; }
+
+/* Small capitals, for navigation: easier to read than blackletter */
+.sc { font-family: var(--font-caps); font-weight: 400; letter-spacing: .03em; }
 
 /* Engraved double frame around the header plate */
 .plate {
