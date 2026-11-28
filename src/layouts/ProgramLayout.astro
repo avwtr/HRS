@@ -1,55 +1,33 @@
 ---
-/* A research program's own page: stamp, name, motto and aim, then the body. */
+/* A research program's page: its heading and text from the thesis, then its lab on Arche. */
 import PageLayout from './PageLayout.astro';
-import Breadcrumb from '../components/Breadcrumb.astro';
-import ProgramCard from '../components/ProgramCard.astro';
+import ProgramHeading from '../components/programs/ProgramHeading.astro';
+import ArcheLab from '../components/ArcheLab.astro';
 import { thesis, type Program } from '../data/research';
 
 interface Props {
   program: Program;
-  /** The other program, offered at the foot of the page. */
-  sibling: Program;
 }
 
-const { program, sibling } = Astro.props;
+const { program } = Astro.props;
 ---
-<PageLayout title={program.name} description={program.aim}>
+<PageLayout title={program.name} description={program.aim} gap={44}>
   <section class="stack">
-    <Breadcrumb trail={[{ label: 'Research', href: '/research' }, { label: program.name }]} />
-    <div class="head">
-      <img class="stamp" src={program.icon} alt={program.iconAlt} width="180" height="180" />
-      <div class="title">
-        <p class="eyebrow">Research program</p>
-        <h1 class="h1 bl">{program.name}</h1>
-        <p class="motto">{program.motto}</p>
-      </div>
-    </div>
-    <p class="lede aim">{program.aim}</p>
+    <ProgramHeading program={program} level="h1" />
   </section>
 
-  <slot />
-
-  <section class="stack">
-    <p class="source">
-      From <a class="u" href={thesis.href}><i>{thesis.title}</i></a>, {thesis.series}.
-    </p>
-    <h2 class="h2 bl">The other program</h2>
-    <ProgramCard program={sibling} />
+  <section class="prose">
+    <slot />
+    <p class="source">From <a class="u" href={thesis.href}><i>{thesis.title}</i></a>, {thesis.series}.</p>
   </section>
+
+  <ArcheLab slug={program.archeLab} />
 </PageLayout>
 
 <style>
-  .head { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 32px; align-items: center; margin-top: 8px; }
-  .stamp { width: 180px; height: auto; display: block; }
-  .title { display: flex; flex-direction: column; gap: 10px; }
-  .eyebrow { font-size: 15px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); }
-  .motto { font-style: italic; font-size: 24px; color: var(--ink-soft); }
-  .aim { font-style: italic; padding-left: 20px; border-left: 1px solid var(--rule-strong); }
-  .source { font-size: 17px; color: var(--ink-soft); padding-bottom: 8px; border-bottom: 1px solid var(--rule); }
-
+  .prose { display: flex; flex-direction: column; gap: 20px; font-size: 20px; line-height: 1.7; }
+  .source { font-size: 17px; font-style: italic; color: var(--ink-soft); }
   @container (max-width: 640px) {
-    .head { grid-template-columns: 1fr; gap: 18px; }
-    .stamp { width: 132px; }
-    .motto { font-size: 20px; }
+    .prose { font-size: 18px; }
   }
 </style>

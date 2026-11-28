@@ -1,0 +1,85 @@
+---
+/*
+ * A program's lab on Arche: a snapshot read when the site is built, refreshed
+ * live in the browser from Arche's public data. If Arche can't be reached at
+ * build time, the section still links to the lab.
+ */
+import { ARCHE, findEndpoint, readLab, renderLab, type Endpoint, type LabView } from '../lib/arche';
+
+interface Props {
+  slug: string;
+}
+
+const { slug } = Astro.props;
+const url = `${ARCHE}/labs/${slug}`;
+
+let ep: Endpoint | undefined;
+let view: LabView | null = null;
+try {
+  ep = await findEndpoint();
+  view = await readLab(ep, slug);
+} catch (e) {
+  console.warn(`[arche] ${slug}: ${(e as Error).message}. Building without a snapshot.`);
+}
+const readAt = view?.readAt;
+---
+<section class="arche" data-arche-lab={slug} data-api={ep?.url} data-key={ep?.key}>
+  <div class="al-top">
+    <h2 class="h2 bl">From the lab</h2>
+    <p class="al-meta">
+      Logged as it happens on <a class="u" href={url}>our lab on Arche</a>.{' '}
+      <span class="al-read" data-read>{readAt ? `Read ${new Date(readAt).toLocaleString('en-US', { month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZone: 'America/New_York', timeZoneName: 'short' })}.` : ''}</span>
+    </p>
+  </div>
+  <div class="al-feed" data-feed set:html={view ? renderLab(view) : `<p class="al-empty">See the latest experiments and notes <a class="u" href="${url}">on Arche</a>.</p>`} />
+</section>
+
+<script>
+  import { readLab, renderLab } from '../lib/arche';
+
+  document.querySelectorAll<HTMLElement>('[data-arche-lab]').forEach(async (el) => {
+    const { archeLab: slug, api, key } = el.dataset;
+    if (!slug || !api || !key) return;
+    try {
+      const view = await readLab({ url: api, key }, slug);
+      if (!view) return;
+      el.querySelector('[data-feed]')!.innerHTML = renderLab(view);
+      el.querySelector('[data-read]')!.textContent = 'Live.';
+    } catch {
+      /* Keep the snapshot from the build. */
+    }
+  });
+</script>
+
+<style>
+  .arche { display: flex; flex-direction: column; gap: 18px; padding-top: 36px; border-top: 1px solid var(--rule-strong); }
+  .al-top { display: flex; flex-direction: column; gap: 6px; }
+  .al-meta { font-size: 18px; color: var(--ink-soft); }
+  .al-read { font-style: italic; }
+
+  .al-feed :global(.al-h) { margin: 18px 0 10px; font-size: 23px; font-weight: 400; color: var(--ink); }
+  .al-feed :global(.al-list) { margin: 0; padding: 0; list-style: none; }
+  .al-feed :global(.al-list > li) {
+    display: grid;
+    grid-template-columns: 150px minmax(0, 1fr);
+    gap: 24px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--rule);
+    font-size: 19px;
+    line-height: 1.5;
+  }
+  .al-feed :global(.al-list > li:first-child) { border-top: 1px solid var(--rule); }
+  .al-feed :global(.al-when) { font-style: italic; font-size: 16px; color: var(--ink-soft); padding-top: 3px; }
+  .al-feed :global(.al-list > li > span:last-child) { display: flex; flex-direction: column; gap: 2px; }
+  .al-feed :global(.al-kind) { font-size: 15px; letter-spacing: .04em; color: var(--ink-soft); }
+  .al-feed :global(.al-title) { color: var(--ink); }
+  .al-feed :global(.al-status) { font-style: italic; font-size: 16px; color: var(--ink-soft); }
+  .al-feed :global(.al-status.al-live) { color: var(--field); }
+  .al-feed :global(.al-status.al-live)::before { content: "● "; font-style: normal; font-size: 12px; vertical-align: 2px; }
+  .al-feed :global(.al-body) { font-size: 17px; color: var(--ink-soft); }
+  .al-feed :global(.al-empty) { font-size: 19px; font-style: italic; color: var(--ink-soft); }
+
+  @container (max-width: 640px) {
+    .al-feed :global(.al-list > li) { grid-template-columns: 1fr; gap: 2px; }
+  }
+</style>

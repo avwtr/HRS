@@ -28,13 +28,7 @@ const current = Astro.url.pathname.replace(/\/$/, '') || '/';
     <ul>
       {items.map((item) => (
         <li>
-          <a href={item.href} aria-current={current === item.href ? 'page' : undefined}>
-            {item.icon ? <img class:list={{ tile: !item.iconOnField }} src={item.icon} alt="" width="40" height="40" /> : <span class="dd-noicon" aria-hidden="true" />}
-            <span class="dd-text">
-              <span class="dd-label bl">{item.label}</span>
-              {item.note && <span class="dd-note">{item.note}</span>}
-            </span>
-          </a>
+          <a class="bl" href={item.href} aria-current={current === item.href ? 'page' : undefined}>{item.label}</a>
         </li>
       ))}
     </ul>
@@ -96,7 +90,7 @@ const current = Astro.url.pathname.replace(/\/$/, '') || '/';
     z-index: 20;
     padding-top: 10px; /* bridges the hover gap */
     width: max-content;
-    max-width: min(380px, 90vw);
+    max-width: 90vw;
   }
   .dd.open .dd-panel { display: block; }
   @media (hover: hover) {
@@ -105,34 +99,25 @@ const current = Astro.url.pathname.replace(/\/$/, '') || '/';
 
   ul {
     margin: 0;
-    padding: 12px;
+    padding: 8px 0;
     list-style: none;
     background: var(--field);
-    border: 1px solid var(--frame-outer);
-    outline: 2px solid var(--frame-inner);
-    outline-offset: -7px;
-    box-shadow: 0 10px 28px rgba(10, 40, 28, .28);
+    border: 1px solid var(--frame-inner);
+    box-shadow: 0 8px 24px rgba(10, 40, 28, .25);
     text-align: left;
   }
-  li + li { border-top: 1px solid rgba(214, 255, 234, .22); }
   .dd-panel a {
     display: flex;
     align-items: center;
-    gap: 14px;
     min-height: 44px;
-    padding: 10px 12px;
+    padding: 4px 22px;
+    font-size: 21px;
     color: var(--on-field);
     text-decoration: none;
-    border-radius: 2px;
+    white-space: nowrap;
   }
   .dd-panel a:hover, .dd-panel a[aria-current='page'] { background: rgba(242, 255, 247, .1); color: var(--on-field); }
   .dd-panel a:focus-visible { outline: 2px solid var(--focus-on-field); outline-offset: -2px; }
-  .dd-panel img, .dd-noicon { flex: none; width: 40px; height: 40px; object-fit: cover; object-position: top; }
-  .dd-panel img.tile { background: var(--ground); border-radius: 2px; }
-  .dd-noicon { border: 1px dashed rgba(214, 255, 234, .45); border-radius: 2px; box-sizing: border-box; }
-  .dd-text { display: flex; flex-direction: column; gap: 2px; }
-  .dd-label { font-size: 20px; line-height: 1.15; }
-  .dd-note { font-family: var(--font-body); font-style: italic; font-size: 15px; color: rgba(242, 255, 247, .8); }
 
   /* Home colonnade: the toggle sits beside the column's label */
   .dd-column { display: flex; flex-direction: column; }
@@ -147,7 +132,7 @@ const current = Astro.url.pathname.replace(/\/$/, '') || '/';
   @container (max-width: 640px) {
     .dd-bar { position: static; }
     .dd-bar .dd-panel { left: 0; right: 0; transform: none; width: auto; max-width: none; }
-    .dd-bar .dd-label { font-size: 18px; }
+    .dd-bar .dd-panel a { font-size: 19px; }
   }
 
   /* Narrow home: the colonnade is a list, so the sub-pages open inline under Research */
@@ -157,7 +142,7 @@ const current = Astro.url.pathname.replace(/\/$/, '') || '/';
     .dd-column .dd-toggle { width: 44px; height: 44px; margin: 0; }
     .dd-column .dd-panel { position: static; transform: none; width: auto; max-width: none; padding: 4px 0 10px 0; }
     .dd-column:hover:not(.open) .dd-panel { display: none; }
-    .dd-column ul { box-shadow: none; }
-    .dd-column .dd-label { font-size: 18px; }
+    .dd-column ul { box-shadow: none; border: 0; border-left: 1px solid rgba(214, 255, 234, .4); padding: 0; margin-left: 70px; }
+    .dd-column .dd-panel a { font-size: 19px; padding: 4px 16px; }
   }
 </style>

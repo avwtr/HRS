@@ -1,12 +1,12 @@
 ---
 import PageLayout from '../../layouts/PageLayout.astro';
-import Breadcrumb from '../../components/Breadcrumb.astro';
-import ProgramCard from '../../components/ProgramCard.astro';
+import ProgramHeading from '../../components/programs/ProgramHeading.astro';
+import ElectromagneticBiology from '../../components/programs/ElectromagneticBiology.astro';
+import HumanAgency from '../../components/programs/HumanAgency.astro';
 import { thesis, programs } from '../../data/research';
 ---
-<PageLayout title={thesis.title} description={`${thesis.series}, by ${thesis.author}.`} gap={48}>
+<PageLayout title="Thesis" description={`${thesis.title}. ${thesis.series}, by ${thesis.author}.`} gap={48}>
   <section class="stack">
-    <Breadcrumb trail={[{ label: 'Research', href: '/research' }, { label: 'Research Thesis' }]} />
     <div class="head">
       <img class="mark" src={thesis.icon} alt="" width="120" height="120" />
       <div class="title">
@@ -15,10 +15,7 @@ import { thesis, programs } from '../../data/research';
         <p class="byline">{thesis.author}</p>
       </div>
     </div>
-    <div class="actions">
-      <a class="btnlink" href={thesis.pdf} download>Download the PDF</a>
-      <span class="sub">8 pages, 5.4 MB</span>
-    </div>
+    <p class="actions"><a class="u" href={thesis.pdf} download>Download the PDF</a> <span>(8 pages, 5.4 MB)</span></p>
   </section>
 
   <article class="essay">
@@ -34,7 +31,7 @@ import { thesis, programs } from '../../data/research';
 
     <p>The recent advances of AI in mathematics have been quite remarkable, with artificial systems now capable of solving increasingly difficult mathematical problems and producing proofs. However, I think some of the conclusions drawn from such developments overstate the scope of these achievements, reducing the tradition of mathematics, and by extension scientific pursuit as a whole, to little more than its material outputs. Indeed, proofs and the body of work produced, whether by humans or AI, are a large part of the equation, but they are not the entire equation. Mathematics is also a tradition of individuals who interact, learn, interpret, and explore mathematical ideas, cultivating a flourishing community of thought.</p>
 
-    <figure class="plate-img post">
+    <figure class="post">
       <a href="https://x.com/zetalyrae/status/2100765486137110786">
         <img src="/images/thesis-what-is-mathematics.jpg" width="1184" height="1022" alt="A post by Fernando Borretti, quoting a passage titled “What is mathematics?”, on mathematics as a social process and a community of thought" loading="lazy" />
       </a>
@@ -73,10 +70,17 @@ import { thesis, programs } from '../../data/research';
 
     <p>These commitments will be further expressed through our emphasis on independence, decentralization, and openness in our execution of the research. Beginning with our lab in Norfolk, the Heterodox Research Society aims to cultivate a network of researchers, citizen scientists, academics, and, of course, even dilettantes, who may contribute directly or indirectly to the extension of this body of work. If one is willing and sufficiently able to contribute, our doors will be open to them. Further along such lines, the body of our work will be performed openly, using tools that we have created, as well as other open science channels, to communicate the work and make it more widely visible for digestion and discussion.</p>
 
-    <div class="programs">
-      <ProgramCard program={programs.electromagnetic} />
-      <ProgramCard program={programs.agency} />
-    </div>
+    <section class="program">
+      <ProgramHeading program={programs.electromagnetic} link />
+      <ElectromagneticBiology />
+      <p class="lab-link"><a class="u" href={programs.electromagnetic.href}>Follow the program's lab work</a></p>
+    </section>
+
+    <section class="program">
+      <ProgramHeading program={programs.agency} link />
+      <HumanAgency />
+      <p class="lab-link"><a class="u" href={programs.agency.href}>Follow the program's lab work</a></p>
+    </section>
 
     <h2 class="h2 bl">Ahead</h2>
 
@@ -91,30 +95,16 @@ import { thesis, programs } from '../../data/research';
 </PageLayout>
 
 <style>
-  .head { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 28px; align-items: center; margin-top: 8px; }
-  .mark { width: 120px; height: auto; display: block; }
-  .title { display: flex; flex-direction: column; gap: 10px; }
-  .eyebrow { font-size: 15px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); }
+  .head { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 28px; align-items: center; }
+  .mark { width: 112px; height: auto; display: block; }
+  .title { display: flex; flex-direction: column; gap: 8px; }
+  .eyebrow { font-style: italic; font-size: 18px; color: var(--ink-soft); }
   .title .h1 { font-size: 46px; }
-  .byline { font-style: italic; font-size: 21px; color: var(--ink-soft); }
-  .actions { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; padding-bottom: 28px; border-bottom: 1px solid var(--rule); }
-  .btnlink {
-    display: inline-flex;
-    align-items: center;
-    min-height: 52px;
-    padding: 0 26px;
-    background: var(--field);
-    color: var(--on-field);
-    text-decoration: none;
-    font-size: 19px;
-    border-radius: 2px;
-  }
-  .btnlink:hover { color: var(--on-field); filter: brightness(1.15); }
-  .btnlink:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .byline { font-size: 20px; color: var(--ink-soft); }
+  .actions { font-size: 18px; color: var(--ink-soft); }
 
   .essay { display: flex; flex-direction: column; gap: 22px; font-size: 20px; line-height: 1.75; }
-  .essay .h2 { margin-top: 28px; }
-  /* A drop cap on the opening paragraph */
+  .essay > .h2 { margin-top: 32px; }
   .essay > p:first-child::first-letter {
     float: left;
     font-family: var(--font-blackletter);
@@ -123,30 +113,23 @@ import { thesis, programs } from '../../data/research';
     padding: 8px 10px 0 0;
     color: var(--field);
   }
-  blockquote {
-    margin: 4px 0;
-    padding: 4px 0 4px 28px;
-    border-left: 3px double var(--field);
-    font-style: italic;
-    font-size: 22px;
-    line-height: 1.6;
-  }
-  .pull { font-size: 23px; line-height: 1.55; text-align: center; padding: 20px 8px; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+  blockquote { margin: 0; padding: 0 0 0 1.5em; font-style: italic; font-size: 21px; }
+  .pull { font-style: italic; font-size: 22px; line-height: 1.6; }
   .math { white-space: nowrap; font-style: italic; }
 
-  .plate-img { margin: 8px 0; padding: 6px; border: 1px solid rgba(23, 51, 41, .45); background: var(--paper); }
-  .plate-img img { display: block; width: 100%; height: auto; }
-  .post { max-width: 520px; align-self: center; }
-  figcaption { padding: 8px 4px 2px; font-size: 15px; text-align: center; word-break: break-all; }
+  .post { margin: 4px 0; max-width: 460px; align-self: center; }
+  .post img { display: block; width: 100%; height: auto; }
+  figcaption { padding-top: 8px; font-size: 15px; text-align: center; word-break: break-all; }
 
-  .programs { display: flex; flex-direction: column; gap: 20px; margin: 8px 0; }
+  .program { display: flex; flex-direction: column; gap: 22px; margin-top: 28px; }
+  .lab-link { font-size: 18px; }
 
   @container (max-width: 640px) {
     .head { grid-template-columns: 1fr; gap: 16px; }
-    .mark { width: 88px; }
-    .title .h1 { font-size: 36px; }
+    .mark { width: 80px; }
+    .title .h1 { font-size: 34px; }
     .essay { font-size: 18px; }
-    blockquote { font-size: 19px; padding-left: 18px; }
+    blockquote { font-size: 19px; }
     .pull { font-size: 20px; }
     .essay > p:first-child::first-letter { font-size: 68px; }
   }

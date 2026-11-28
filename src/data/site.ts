@@ -10,10 +10,6 @@ export const site = {
 export interface NavChild {
   label: string;
   href: string;
-  note?: string;
-  icon?: string;
-  /** The icon is light line-work drawn for the green plate, so it gets no light tile. */
-  iconOnField?: boolean;
 }
 
 export interface NavItem {
@@ -24,10 +20,9 @@ export interface NavItem {
 }
 
 export const researchPages: NavChild[] = [
-  { label: 'Overview', href: '/research', note: 'Our programs at a glance', icon: '/images/column-research.png', iconOnField: true },
-  { label: 'Research Thesis', href: '/research/thesis', note: 'Of Restless Minds and Unfinished Worlds', icon: '/images/thesis-mark.png' },
-  { label: 'Electromagnetic Biology', href: '/research/electromagnetic-biology', note: 'De Vita Vibrante', icon: '/images/program-electromagnetic.png' },
-  { label: 'Human Agency in the Scientific Process', href: '/research/human-agency', note: 'De Inquisitione Humana', icon: '/images/program-agency.png' },
+  { label: 'Thesis', href: '/research/thesis' },
+  { label: 'Electromagnetic Biology', href: '/research/electromagnetic-biology' },
+  { label: 'Human Agency', href: '/research/human-agency' },
 ];
 
 export const nav: NavItem[] = [

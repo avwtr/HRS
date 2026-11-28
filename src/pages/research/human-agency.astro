@@ -1,53 +1,8 @@
 ---
 import ProgramLayout from '../../layouts/ProgramLayout.astro';
+import HumanAgency from '../../components/programs/HumanAgency.astro';
 import { programs } from '../../data/research';
 ---
-<ProgramLayout program={programs.agency} sibling={programs.electromagnetic}>
-  <section class="stack">
-    <p class="body">Ultimately, we wish to develop a deeper understanding of the scientific process itself, illuminating which aspects are primarily procedural or utility-focused, and which are more heavily dependent upon intuition and judgment. These distinctions may depend heavily upon the scientific context in which they arise. Barbara McClintock's experimental work, for instance, illustrates the importance that procedural intuition may carry in certain investigations, perhaps considerably more than in the execution of high-throughput cell classification tasks. The roles of intuition, judgment, and procedural execution may change across scientific domains, experimental contexts, and even different stages of the same investigation.</p>
-    <p class="body">This is particularly important given the increasingly common assumption that the future of science will simply consist of automated laboratories, AI scientists, and an ever-accelerating pipeline of discoveries. Perhaps robotic laboratories will indeed be one of the form factors of future scientific inquiry, but what will the actual workflows look like? Will such arrangements perform better in certain domains than in others? The sciences vary considerably in their subject matter, methods, and experimental processes, and we ought to seriously investigate how the incorporation of AI might differ accordingly.</p>
-  </section>
-
-  <section class="stack">
-    <h2 class="h2 bl">Our approach</h2>
-    <p class="body">Our initial experimental approach involves pursuing the same scientific objective through several arrangements of human and artificial participation, including human-led research, human-AI collaboration, and AI-led experimentation.</p>
-    <ul class="arrangements" aria-label="Arrangements under study">
-      <li class="bl">Human-led research</li>
-      <li class="bl">Human-AI collaboration</li>
-      <li class="bl">AI-led experimentation</li>
-    </ul>
-    <p class="body">Of particular interest is the number and nature of new questions that emerge during and after an investigation, and how different arrangements of human and artificial participation influence our understanding of uncertainty. Are artificial systems producing results with greater confidence, leading us towards greater certainty, and perhaps even a more dogmatic scientific character? Or might we find the opposite, where certainty collapses and an abundance of new questions emerge? We hope to better understand these characteristics of the scientific process across different arrangements, and use what we learn to inform the development of new research workflows and the variety of form factors that might prove useful across scientific domains.</p>
-  </section>
-
-  <section class="stack">
-    <h2 class="h2 bl">Where we begin</h2>
-    <p class="body">Our initial work will begin with experiments in cell biology, using the results to develop a broader framework for evaluating human and artificial participation in scientific research. We intend on publishing our findings alongside an open-source pipeline of the methods and tools used, allowing others to examine, reproduce, and extend the work.</p>
-  </section>
+<ProgramLayout program={programs.agency}>
+  <HumanAgency />
 </ProgramLayout>
-
-<style>
-  .arrangements {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 12px;
-    margin: 4px 0;
-    padding: 0;
-    list-style: none;
-  }
-  .arrangements li {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 72px;
-    padding: 12px 14px;
-    text-align: center;
-    font-size: 21px;
-    line-height: 1.2;
-    background: var(--paper);
-    border: 1px solid rgba(23, 51, 41, .45);
-  }
-  @container (max-width: 640px) {
-    .arrangements { grid-template-columns: 1fr; }
-    .arrangements li { min-height: 56px; }
-  }
-</style>
