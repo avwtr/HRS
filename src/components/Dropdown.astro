@@ -1,0 +1,163 @@
+---
+/*
+ * A disclosure menu attached to a nav item. The slot is the item's own
+ * link; a small toggle button beside it opens the panel of sub-pages.
+ * Opens on hover (pointer devices) or with the toggle (touch, keyboard).
+ */
+import type { NavChild } from '../data/site';
+
+interface Props {
+  id: string;
+  label: string;
+  items: NavChild[];
+  /** 'bar' for the inner-page text nav, 'column' for the home colonnade. */
+  variant?: 'bar' | 'column';
+}
+
+const { id, label, items, variant = 'bar' } = Astro.props;
+const current = Astro.url.pathname.replace(/\/$/, '') || '/';
+---
+<div class:list={['dd', `dd-${variant}`]} data-dd>
+  <div class="dd-trigger">
+    <slot />
+    <button class="dd-toggle" type="button" aria-expanded="false" aria-controls={id} aria-label={`${label} pages`}>
+      <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2 4.5 6 8.5 10 4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+    </button>
+  </div>
+  <div class="dd-panel" id={id}>
+    <ul>
+      {items.map((item) => (
+        <li>
+          <a href={item.href} aria-current={current === item.href ? 'page' : undefined}>
+            {item.icon ? <img class:list={{ tile: !item.iconOnField }} src={item.icon} alt="" width="40" height="40" /> : <span class="dd-noicon" aria-hidden="true" />}
+            <span class="dd-text">
+              <span class="dd-label bl">{item.label}</span>
+              {item.note && <span class="dd-note">{item.note}</span>}
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-dd]').forEach((dd) => {
+    const btn = dd.querySelector<HTMLButtonElement>('.dd-toggle')!;
+    const set = (open: boolean) => {
+      dd.classList.toggle('open', open);
+      btn.setAttribute('aria-expanded', String(open));
+    };
+    btn.addEventListener('click', () => set(!dd.classList.contains('open')));
+    dd.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && dd.classList.contains('open')) {
+        set(false);
+        btn.focus();
+      }
+    });
+    dd.addEventListener('focusout', (e) => {
+      if (!dd.contains(e.relatedTarget as Node | null)) set(false);
+    });
+    document.addEventListener('click', (e) => {
+      if (!dd.contains(e.target as Node)) set(false);
+    });
+  });
+</script>
+
+<style>
+  .dd { position: relative; }
+  .dd-trigger { display: flex; align-items: center; gap: 4px; }
+
+  .dd-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    color: var(--on-field);
+    background: transparent;
+    border: 0;
+    border-radius: 50%;
+    cursor: pointer;
+  }
+  .dd-toggle svg { transition: transform .3s ease; }
+  .dd.open .dd-toggle svg { transform: rotate(180deg); }
+  .dd-toggle:hover { background: rgba(242, 255, 247, .12); }
+  .dd-toggle:focus-visible { outline: 2px solid var(--focus-on-field); outline-offset: 1px; }
+
+  /* Panel: a smaller engraved plate hanging below the item */
+  .dd-panel {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 20;
+    padding-top: 10px; /* bridges the hover gap */
+    width: max-content;
+    max-width: min(380px, 90vw);
+  }
+  .dd.open .dd-panel { display: block; }
+  @media (hover: hover) {
+    .dd:hover .dd-panel { display: block; }
+  }
+
+  ul {
+    margin: 0;
+    padding: 12px;
+    list-style: none;
+    background: var(--field);
+    border: 1px solid var(--frame-outer);
+    outline: 2px solid var(--frame-inner);
+    outline-offset: -7px;
+    box-shadow: 0 10px 28px rgba(10, 40, 28, .28);
+    text-align: left;
+  }
+  li + li { border-top: 1px solid rgba(214, 255, 234, .22); }
+  .dd-panel a {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 44px;
+    padding: 10px 12px;
+    color: var(--on-field);
+    text-decoration: none;
+    border-radius: 2px;
+  }
+  .dd-panel a:hover, .dd-panel a[aria-current='page'] { background: rgba(242, 255, 247, .1); color: var(--on-field); }
+  .dd-panel a:focus-visible { outline: 2px solid var(--focus-on-field); outline-offset: -2px; }
+  .dd-panel img, .dd-noicon { flex: none; width: 40px; height: 40px; object-fit: cover; object-position: top; }
+  .dd-panel img.tile { background: var(--ground); border-radius: 2px; }
+  .dd-noicon { border: 1px dashed rgba(214, 255, 234, .45); border-radius: 2px; box-sizing: border-box; }
+  .dd-text { display: flex; flex-direction: column; gap: 2px; }
+  .dd-label { font-size: 20px; line-height: 1.15; }
+  .dd-note { font-family: var(--font-body); font-style: italic; font-size: 15px; color: rgba(242, 255, 247, .8); }
+
+  /* Home colonnade: the toggle sits beside the column's label */
+  .dd-column { display: flex; flex-direction: column; }
+  .dd-column .dd-trigger { flex-direction: column; gap: 0; }
+  .dd-column .dd-toggle { margin-top: 2px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .dd-toggle svg { transition: none; }
+  }
+
+  /* Narrow inner nav: the panel spans the whole nav instead of hanging off one item */
+  @container (max-width: 640px) {
+    .dd-bar { position: static; }
+    .dd-bar .dd-panel { left: 0; right: 0; transform: none; width: auto; max-width: none; }
+    .dd-bar .dd-label { font-size: 18px; }
+  }
+
+  /* Narrow home: the colonnade is a list, so the sub-pages open inline under Research */
+  @container (max-width: 760px) {
+    .dd-column .dd-trigger { flex-direction: row; align-items: center; }
+    .dd-column .dd-trigger > :global(:first-child) { flex: 1; }
+    .dd-column .dd-toggle { width: 44px; height: 44px; margin: 0; }
+    .dd-column .dd-panel { position: static; transform: none; width: auto; max-width: none; padding: 4px 0 10px 0; }
+    .dd-column:hover:not(.open) .dd-panel { display: none; }
+    .dd-column ul { box-shadow: none; }
+    .dd-column .dd-label { font-size: 18px; }
+  }
+</style>

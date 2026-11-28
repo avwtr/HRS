@@ -1,0 +1,153 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import ProgramCard from '../../components/ProgramCard.astro';
+import { thesis, programs } from '../../data/research';
+---
+<PageLayout title={thesis.title} description={`${thesis.series}, by ${thesis.author}.`} gap={48}>
+  <section class="stack">
+    <Breadcrumb trail={[{ label: 'Research', href: '/research' }, { label: 'Research Thesis' }]} />
+    <div class="head">
+      <img class="mark" src={thesis.icon} alt="" width="120" height="120" />
+      <div class="title">
+        <p class="eyebrow">{thesis.series}</p>
+        <h1 class="h1 bl">{thesis.title}</h1>
+        <p class="byline">{thesis.author}</p>
+      </div>
+    </div>
+    <div class="actions">
+      <a class="btnlink" href={thesis.pdf} download>Download the PDF</a>
+      <span class="sub">8 pages, 5.4 MB</span>
+    </div>
+  </section>
+
+  <article class="essay">
+    <p>It has often been said, especially in the context of scientific discovery, that much of the low-hanging fruit has been plucked, and perhaps all of the rich, fundamental questions have been answered. In a broader economic and technological context, this was a notion raised by Tyler Cowen in his book, <i>The Great Stagnation</i>, where he described the depletion of several historically abundant sources of fruit (growth), technological advances among them. Although Cowen's argument more broadly concerned economic progress, the fruit-plucking metaphor certainly resonates within the context of scientific inquiry, especially in this particular moment we find ourselves in. There exists an anxiety that the great discoveries lie behind us, while the future merely offers somewhat uninspiring, specialized work within a world we have largely settled.</p>
+
+    <p>Famously, in science, this general sentiment toward “things being settled”, is associated with Lord Kelvin, as he is said to have declared around 1900 that nothing new remained to be discovered in physics; however, the attribution of this statement is somewhat uncertain. Instead, a better-documented example appears in the advice German physicist Philipp von Jolly gave the young Max Planck in 1874, where he suggested that "almost everything (in theoretical physics) is already discovered, and all that remains is to fill a few unimportant holes." In pure universal irony, this advice just barely predates the quantum revolution that would follow in the coming decades, a revolution that Planck himself ultimately would help lead. This <i>von Jollian impulse</i> is a familiar quip one may hear across a wide variety of human endeavors. This is a <i>Principle of Least Action</i> applied to humanity, whereby we wish to rest along the shores upon which we have arrived, not realizing a vast frontier sits ahead. Beyond the excitement and wonder that the frontier offers, it should be just as much emphasized that the ossification manifested from plotting stagnantly on the shores can be deadly.</p>
+
+    <p>This phenomenon bears a familiar scent in the emerging AI discourse, although couched as a prediction to occur progressively over the next ~10 years. Science will supposedly be solved, and we'll rest our heads on the pillow at night knowing that our family members of the future will not die from disease, and indeed the secrets of the universe will all be just about answered. Despite the warm and fuzzy feeling that such a vision of the future may elicit, beneath it sits a rather stark comfortability with whatever prevailing dogma is fed to us. Surely there must still be questions for us to ask, interpretations of the data to consider, or judgments to make about the significance of what we find? In any case, while the tools of the future are indeed incredibly exciting and their role in our inquiry with nature similarly important and inevitable, we need not mindlessly give up ground on the basis of our role in such a future, particularly when considering important dimensions of epistemology and scientific culture. A strong scientific heterodoxy can always keep us on our toes, further sharpen the sword of inquiry, and keep the frontier vast and open.</p>
+
+    <p>The future of science will certainly look much different than it looks now, and in some ways, reflect how it has looked in the past. Given the reality of science as being an expression of our base primitive instinct to poke and prod nature surrounding us, it has not been the case that science has maintained a universal methodological character throughout history. Just as with many other human traditions, the scientific one has wound and woven in myriad forms. Indeed, I believe it will be the case that the flourishing state of scientific inquiry we see in the future may involve features of the scientific success of the early half of the 20th century, while newly integrating features resembling the older natural philosophic traditions that predated the Scientific Revolution and Enlightenment period. There is an argument to be made that much of the existing epistemic paradigm that we inherited from the Enlightenment has exhausted itself, with a new one now burgeoning. The sort of reductionist Baconian empiricism characteristic of our times has plucked many fruits from the trees of nature, and surely these fruits nourished us for some time, given the golden age that took place leading into the mid-20th century. However, scientific culture has drifted into a malaise, with very few of the sort of fundamental breakthroughs that we saw in the golden age, and an ever-increasing tide of incrementalism, credentialism, and dogma. Such is the case in the late stages of any successful orthodoxy, science not being exceptional to this tendency.</p>
+
+    <p>I believe the ultimate goal of science is to promote human flourishing, transcending the merely utilitarian focus that has come to characterize much of contemporary scientific culture. For humanity to flourish, and indeed for an individual human to flourish, is for the human to be free to carry out their nature. To be liberated from the shackles of limitation, and to extend outward. Science is fundamentally an expression of our primitive instinct to engage and interact with nature, its patterns, and its sometimes unexplainable phenomena. It is a tradition through which we come to understand nature in a more broadly defined and spirited sense, to know it, perhaps in something resembling the biblical sense in which Adam knew Eve.</p>
+
+    <p>The recent advances of AI in mathematics have been quite remarkable, with artificial systems now capable of solving increasingly difficult mathematical problems and producing proofs. However, I think some of the conclusions drawn from such developments overstate the scope of these achievements, reducing the tradition of mathematics, and by extension scientific pursuit as a whole, to little more than its material outputs. Indeed, proofs and the body of work produced, whether by humans or AI, are a large part of the equation, but they are not the entire equation. Mathematics is also a tradition of individuals who interact, learn, interpret, and explore mathematical ideas, cultivating a flourishing community of thought.</p>
+
+    <figure class="plate-img post">
+      <a href="https://x.com/zetalyrae/status/2100765486137110786">
+        <img src="/images/thesis-what-is-mathematics.jpg" width="1184" height="1022" alt="A post by Fernando Borretti, quoting a passage titled “What is mathematics?”, on mathematics as a social process and a community of thought" loading="lazy" />
+      </a>
+      <figcaption><a class="u" href="https://x.com/zetalyrae/status/2100765486137110786">x.com/zetalyrae/status/2100765486137110786</a></figcaption>
+    </figure>
+
+    <p>As artificial agents become increasingly capable, competitive pressures may force human researchers towards terrain more uniquely suited to them. Some have suggested that this simply means humans will do more philosophy, and while I think this may be partly true, I envision something more extensive. Science may increasingly venture into the metaphysical, reconciling philosophical frameworks, both new and old, with our empirical understanding of nature. The successful methods of empiricism certainly have their place, and their integration with older and emerging philosophical traditions may lead us towards a more expansive scientific epistemology. Such an ambition requires genuine ontological connections between our philosophical understanding of nature and the empirical questions we pursue.</p>
+
+    <p>A more recent and exciting example of this is some of Michael Levin's work with bioelectricity and its extension into the realm of Platonic forms.</p>
+
+    <p>At the initial glance, bioelectricity seems like most other normally empirical scientific fields in that one can design experiments, move around cells and wet-lab objects, and generate data that one can empirically inspect; however, the questions arising from this work reach much further. Bioelectricity clashes against a DNA-centric model of biology which says that DNA is the key to understanding the organism and its form, behavior, and function. Levin's bioelectric framework, which gives DNA its due in claiming that it essentially specifies the hardware of an organism, goes further in claiming that intercellular electrically mediated communication networks are the software of an organism, and indeed, as you might expect, can do things beyond what the mere hardware explicitly prescribes. This confrontation deepened in a recent publication Levin put out, <a class="u" href="https://thoughtforms.life/platonic-space-where-cognitive-and-morphological-patterns-come-from-besides-genetics-and-environment/"><i>Ingressing Minds</i></a>, whereby he extended this bioelectric framework to metaphysics, suggesting that biological forms and minds draw upon a structured Platonic space of patterns, with physical organisms acting as interfaces through which these patterns become expressed.</p>
+
+    <p>In the case of Johannes Kepler, we have a great historical analogue to the spirit of Levin's inquiry with bioelectricity and forms, and perhaps a glimpse into how science may develop further in the future. One might begin with a philosophical or theological notion that guides inquiry towards the measured and empirical, or, on the other hand, take that which has already been measured and extend it into entirely new philosophical frameworks.</p>
+
+    <p>Kepler believed that geometry itself was fundamental to the construction of the cosmos, writing in <i>Harmonices Mundi</i>:</p>
+
+    <blockquote>
+      <p>“Geometry, which before the origin of things was coeternal with the divine mind and is God himself [...] supplied God with patterns for the creation of the world.”</p>
+    </blockquote>
+
+    <p>His initial attempt to explain the arrangement of planetary orbits through the five Platonic solids, outlined in <i>Mysterium Cosmographicum</i> (1596), would ultimately prove unsuccessful. Kepler continued his investigations into the mathematical harmony of the cosmos, and in 1619 published <i>Harmonices Mundi</i>, wherein he established his third law of planetary motion, <span class="math">T² ∝ a³</span>, relating the orbital periods of planets to their distances from the Sun.</p>
+
+    <p>His work illustrates the sort of interplay between philosophy and empirical science that we wish to explore in our own research, and hope to inspire in others, guided by genuine ontological connections rather than mere correlations with philosophical notions.</p>
+
+    <p class="pull">Science is at its best when it is extensive, ambitiously reaching towards the heavens and succeeding. It is at its worst when it fixates itself to the ground and digs a reductive hole in which to dwell.</p>
+
+    <h2 class="h2 bl">On Heterodoxy</h2>
+
+    <p>Some inevitably have asked: isn't the notion of creating a heterodoxy a self-defeating goal? If it succeeds, doesn't it become an orthodoxy? An important question to raise indeed given the reality that a particular idea may begin as heterodox and, through its success, become an accepted dogma. As such, the heterodox ideal must be decentralized, and described more in terms of a ravenous spirit inherent to inquiry rather than an algorithm. One cannot entirely prescribe its practical and methodological instantiations, only that the heterodox spirit follows from the conviction that the frontier remains open and filled with questions.</p>
+
+    <p>All of this has been said as a philosophic introduction to our Research Thesis at Heterodox Research Society, our reasons for pursuing the particular questions that I will outline below, and the guiding light for our activity into the future. With the nature of our scientific enterprise under reevaluation at the level of both our tools and philosophy, it is an apt time to reconsider the foundations. Our aim is to preserve a strong and ambitious scientific heterodoxy that may keep the gloomy clouds of dogma at bay, and to act as a counterforce to the von Jollian impulse.</p>
+
+    <h2 class="h2 bl">Introducing Our Initial Research Programs</h2>
+
+    <p>As is almost always the case, research programs and ideas for inquiry will come and go, dwindle and blossom, rise and fall; however, the principles motivating such pursuits will remain. As outlined in the introduction, our research areas will aim at heterodox domains, that is, areas of inquiry which 1) clash against prevailing dogma, in some cases having more or less established credibility, but nonetheless remaining on the frontier; and 2) represent a pursuit which may extend beyond the merely empirical, perhaps into the metaphysical or philosophical, thus carrying human significance and endless terrain for the affixation of meaning and interpretation, though not necessarily avoiding the empirical or experimental. These are loose guiding lights, and the particular questions we pursue will develop alongside the work itself.</p>
+
+    <p>These commitments will be further expressed through our emphasis on independence, decentralization, and openness in our execution of the research. Beginning with our lab in Norfolk, the Heterodox Research Society aims to cultivate a network of researchers, citizen scientists, academics, and, of course, even dilettantes, who may contribute directly or indirectly to the extension of this body of work. If one is willing and sufficiently able to contribute, our doors will be open to them. Further along such lines, the body of our work will be performed openly, using tools that we have created, as well as other open science channels, to communicate the work and make it more widely visible for digestion and discussion.</p>
+
+    <div class="programs">
+      <ProgramCard program={programs.electromagnetic} />
+      <ProgramCard program={programs.agency} />
+    </div>
+
+    <h2 class="h2 bl">Ahead</h2>
+
+    <p>These programs give us places to begin, and the questions that follow from them will help determine where we go next. As our experimental capacity develops and others join the work, we intend on extending our research into further domains where the foundations remain unsettled and interesting questions await attention. Certainly, there are great candidate ideas that excite us in fundamentally important domains like cosmology, particularly the reevaluation of the Big Bang model and its inflationary framework, or consciousness research, which could just as well have been a great starting point. Beyond these lie the wide-spanning terrains of telepathy, UFOs/UAPs, and new theories of everything, among many others. We expect some pursuits to dwindle and others to blossom beyond what we can presently imagine.</p>
+
+    <p>Through it all, we remain inspired by the words of Heraclitus:</p>
+
+    <blockquote>
+      <p>“The lord whose is the oracle at Delphi neither utters nor hides his meaning, but shows it by a sign.”</p>
+    </blockquote>
+  </article>
+</PageLayout>
+
+<style>
+  .head { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 28px; align-items: center; margin-top: 8px; }
+  .mark { width: 120px; height: auto; display: block; }
+  .title { display: flex; flex-direction: column; gap: 10px; }
+  .eyebrow { font-size: 15px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); }
+  .title .h1 { font-size: 46px; }
+  .byline { font-style: italic; font-size: 21px; color: var(--ink-soft); }
+  .actions { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; padding-bottom: 28px; border-bottom: 1px solid var(--rule); }
+  .btnlink {
+    display: inline-flex;
+    align-items: center;
+    min-height: 52px;
+    padding: 0 26px;
+    background: var(--field);
+    color: var(--on-field);
+    text-decoration: none;
+    font-size: 19px;
+    border-radius: 2px;
+  }
+  .btnlink:hover { color: var(--on-field); filter: brightness(1.15); }
+  .btnlink:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+  .essay { display: flex; flex-direction: column; gap: 22px; font-size: 20px; line-height: 1.75; }
+  .essay .h2 { margin-top: 28px; }
+  /* A drop cap on the opening paragraph */
+  .essay > p:first-child::first-letter {
+    float: left;
+    font-family: var(--font-blackletter);
+    font-size: 84px;
+    line-height: .8;
+    padding: 8px 10px 0 0;
+    color: var(--field);
+  }
+  blockquote {
+    margin: 4px 0;
+    padding: 4px 0 4px 28px;
+    border-left: 3px double var(--field);
+    font-style: italic;
+    font-size: 22px;
+    line-height: 1.6;
+  }
+  .pull { font-size: 23px; line-height: 1.55; text-align: center; padding: 20px 8px; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+  .math { white-space: nowrap; font-style: italic; }
+
+  .plate-img { margin: 8px 0; padding: 6px; border: 1px solid rgba(23, 51, 41, .45); background: var(--paper); }
+  .plate-img img { display: block; width: 100%; height: auto; }
+  .post { max-width: 520px; align-self: center; }
+  figcaption { padding: 8px 4px 2px; font-size: 15px; text-align: center; word-break: break-all; }
+
+  .programs { display: flex; flex-direction: column; gap: 20px; margin: 8px 0; }
+
+  @container (max-width: 640px) {
+    .head { grid-template-columns: 1fr; gap: 16px; }
+    .mark { width: 88px; }
+    .title .h1 { font-size: 36px; }
+    .essay { font-size: 18px; }
+    blockquote { font-size: 19px; padding-left: 18px; }
+    .pull { font-size: 20px; }
+    .essay > p:first-child::first-letter { font-size: 68px; }
+  }
+</style>
