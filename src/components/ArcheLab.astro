@@ -25,7 +25,7 @@ const readAt = view?.readAt;
 ---
 <section class="arche" data-arche-lab={slug} data-api={ep?.url} data-key={ep?.key}>
   <div class="al-top">
-    <h2 class="h2 bl">From the lab</h2>
+    <h2 class="h2">From the lab</h2>
     <p class="al-meta">
       Logged as it happens on <a class="u" href={url}>our lab on Arche</a>.{' '}
       <span class="al-read" data-read>{readAt ? `Read ${new Date(readAt).toLocaleString('en-US', { month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZone: 'America/New_York', timeZoneName: 'short' })}.` : ''}</span>
@@ -57,7 +57,7 @@ const readAt = view?.readAt;
   .al-meta { font-size: 18px; color: var(--ink-soft); }
   .al-read { font-style: italic; }
 
-  .al-feed :global(.al-h) { margin: 18px 0 10px; font-size: 23px; font-weight: 400; color: var(--ink); }
+  .al-feed :global(.al-h) { margin: 18px 0 10px; font-size: 22px; font-weight: 500; color: var(--ink); }
   .al-feed :global(.al-list) { margin: 0; padding: 0; list-style: none; }
   .al-feed :global(.al-list > li) {
     display: grid;

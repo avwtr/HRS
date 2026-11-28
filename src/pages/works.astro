@@ -12,7 +12,7 @@ const groups = kinds.map((k) => ({ ...k, items: works.filter((w) => w.kind === k
 
   {groups.map((g) => (
     <section class="stack">
-      <h2 class="h2 bl">{g.heading}</h2>
+      <h2 class="h2">{g.heading}</h2>
       <ul class:list={['works', { dated: g.items.some((w) => w.date) }]}>
         {g.items.map((w) => (
           <li>

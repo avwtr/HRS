@@ -18,26 +18,26 @@ const principles = [
   </section>
 
   <section class="stack">
-    <h2 class="h2 bl">What we hold to</h2>
+    <h2 class="h2">What we hold to</h2>
     <RuledList>
       {principles.map((p) => (
-        <li><span class="bl principle">{p.name}</span><span>{p.text}</span></li>
+        <li><span class="principle">{p.name}</span><span>{p.text}</span></li>
       ))}
     </RuledList>
   </section>
 
   <section class="stack">
-    <h2 class="h2 bl">What we do</h2>
+    <h2 class="h2">What we do</h2>
     <p class="body">We carry out original research on neglected questions, plan grants for independent researchers and decentralized labs, and bring the work to the public through essays, videos and events. We think of the Society as something to be cultivated rather than built.</p>
   </section>
 
   <section class="stack">
-    <h2 class="h2 bl">Founders</h2>
+    <h2 class="h2">Founders</h2>
     <p class="body">Alexander Vawter and Zachary Lubick.</p>
     <p class="body">Write to us at <a class="u" href={`mailto:${site.email}`}>{site.email}</a>, or visit the lab at 273 Granby St, Suite 250, in Downtown Norfolk.</p>
   </section>
 </PageLayout>
 
 <style>
-  .principle { font-size: 24px; }
+  .principle { font-size: 21px; font-weight: 500; }
 </style>

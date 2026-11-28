@@ -108,7 +108,7 @@ const kindLabel = (k: string) => KIND[k] ?? k.charAt(0).toUpperCase() + k.slice(
 
 export function renderLab(v: LabView): string {
   const exps = v.experiments.length
-    ? `<h3 class="al-h bl">Experiments</h3><ul class="al-list">${v.experiments
+    ? `<h3 class="al-h">Experiments</h3><ul class="al-list">${v.experiments
         .map(
           (e) => `<li><span class="al-when">${esc(day(e.startedAt))}</span><span><span><span class="al-title">${esc(e.title)}</span>${
             e.status ? ` <span class="al-status al-${esc(e.status)}">${esc(e.status === 'live' ? 'In progress' : e.status.charAt(0).toUpperCase() + e.status.slice(1))}</span>` : ''
@@ -117,7 +117,7 @@ export function renderLab(v: LabView): string {
         .join('')}</ul>`
     : '';
   const notes = v.notebook.length
-    ? `<h3 class="al-h bl">Latest from the notebook</h3><ul class="al-list">${v.notebook
+    ? `<h3 class="al-h">Latest from the notebook</h3><ul class="al-list">${v.notebook
         .map(
           (n) => `<li><span class="al-when">${esc(day(n.at))}</span><span><span class="al-kind">${esc(kindLabel(n.kind))}${
             n.experiment ? ` · ${esc(n.experiment)}` : ''
