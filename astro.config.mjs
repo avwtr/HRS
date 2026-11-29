@@ -4,6 +4,7 @@ export default defineConfig({
   redirects: {
     '/research': '/research/thesis',
     '/events': '/#events',
-    '/library': '/works',
+    '/library': '/content',
+    '/works': '/content',
   },
 });

@@ -1,19 +1,19 @@
 ---
 import PageLayout from '../layouts/PageLayout.astro';
-import { works, kinds } from '../data/works';
+import { content, kinds } from '../data/content';
 
-const groups = kinds.map((k) => ({ ...k, items: works.filter((w) => w.kind === k.kind) })).filter((g) => g.items.length);
+const groups = kinds.map((k) => ({ ...k, items: content.filter((w) => w.kind === k.kind) })).filter((g) => g.items.length);
 ---
-<PageLayout title="Works">
+<PageLayout title="Content">
   <section class="stack">
-    <h1 class="h1 bl">Works</h1>
+    <h1 class="h1 bl">Content</h1>
     <p class="lede">What we make and publish: essays, preprints, videos, newsletters and our reading list.</p>
   </section>
 
   {groups.map((g) => (
     <section class="stack">
       <h2 class="h2">{g.heading}</h2>
-      <ul class:list={['works', { dated: g.items.some((w) => w.date) }]}>
+      <ul class:list={['items', { dated: g.items.some((w) => w.date) }]}>
         {g.items.map((w) => (
           <li>
             {g.items.some((x) => x.date) && <span class="when">{w.date ?? ''}</span>}
@@ -29,12 +29,12 @@ const groups = kinds.map((k) => ({ ...k, items: works.filter((w) => w.kind === k
 </PageLayout>
 
 <style>
-  .works { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--rule); }
-  .works li { padding: 16px 0; border-bottom: 1px solid var(--rule); font-size: 20px; line-height: 1.5; }
-  .works.dated li { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 28px; }
+  .items { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--rule); }
+  .items li { padding: 16px 0; border-bottom: 1px solid var(--rule); font-size: 20px; line-height: 1.5; }
+  .items.dated li { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 28px; }
   .when { font-style: italic; font-size: 17px; color: var(--ink-soft); padding-top: 2px; }
   @container (max-width: 640px) {
-    .works li { font-size: 18px; }
-    .works.dated li { grid-template-columns: 1fr; gap: 2px; }
+    .items li { font-size: 18px; }
+    .items.dated li { grid-template-columns: 1fr; gap: 2px; }
   }
 </style>
