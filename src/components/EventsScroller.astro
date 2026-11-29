@@ -21,7 +21,7 @@ import { events } from '../data/events';
     {events.map((e) => (
       <li>
         <span class="when">{e.when}</span>
-        <span class="title">{e.title}</span>
+        <span class="title bl">{e.title}</span>
         <span class="detail">{e.detail}</span>
       </li>
     ))}
@@ -93,7 +93,7 @@ import { events } from '../data/events';
     border-left: 1px solid var(--rule-strong);
   }
   .when { font-style: italic; font-size: 16px; color: var(--ink-soft); }
-  .title { font-size: 21px; font-weight: 500; line-height: 1.25; color: var(--ink); }
+  .title { font-size: 23px; line-height: 1.2; color: var(--ink); }
   .detail { font-size: 17px; line-height: 1.5; }
 
   @media (prefers-reduced-motion: reduce) {

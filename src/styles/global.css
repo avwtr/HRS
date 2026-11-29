@@ -32,11 +32,9 @@ a:hover { color: var(--field); }
   padding: clamp(12px, 3vw, 48px);
 }
 
-/* Blackletter: ornament for large, short text only (the header's tagline and date, page titles) */
+/* Blackletter: the short text — the header, menu, titles and headings */
 .bl { font-family: var(--font-blackletter); font-weight: 400; }
 
-/* Navigation labels: the text face, set a little heavier */
-.sc { font-family: var(--font-body); font-weight: 500; letter-spacing: -.005em; }
 
 /* Engraved double frame around the header plate */
 .plate {

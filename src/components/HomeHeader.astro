@@ -1,7 +1,6 @@
 ---
 /* The home page plate: tagline, crest, and a colonnade of five capitals. */
 import { site, nav } from '../data/site';
-import Dropdown from './Dropdown.astro';
 ---
 <header class="plate">
   <div class="head">
@@ -14,21 +13,16 @@ import Dropdown from './Dropdown.astro';
 
   <nav aria-label="Main">
     <div class="colonnade">
-      {nav.map((item, i) => {
-        const link = (
-          <a class="col-link" href={item.href}>
-            <span class="col-stack">
-              <img class="col-img" src={item.column} alt="" style={`animation-delay: ${0.5 + i * 0.25}s`} />
-            </span>
-            <span class="col-text" style={`animation-delay: ${1.6 + i * 0.25}s`}>
-              <span class="col-label sc">{item.label}</span>
-            </span>
-          </a>
-        );
-        return item.children ? (
-          <Dropdown id={`home-menu-${item.label.toLowerCase()}`} label={item.label} items={item.children} variant="column">{link}</Dropdown>
-        ) : link;
-      })}
+      {nav.map((item, i) => (
+        <a class="col-link" href={item.href}>
+          <span class="col-stack">
+            <img class="col-img" src={item.column} alt="" style={`animation-delay: ${0.5 + i * 0.25}s`} />
+          </span>
+          <span class="col-text" style={`animation-delay: ${1.6 + i * 0.25}s`}>
+            <span class="col-label bl">{item.label}</span>
+          </span>
+        </a>
+      ))}
     </div>
   </nav>
 </header>
@@ -106,7 +100,7 @@ import Dropdown from './Dropdown.astro';
       gap: 16px;
       padding: 10px 2px;
     }
-    .colonnade > :global(*) { border-bottom: 1px solid rgba(214, 255, 234, .3); }
+    .col-link { border-bottom: 1px solid rgba(214, 255, 234, .3); }
     .col-stack { width: 56px; height: 56px; overflow: hidden; flex: none; }
     .col-img { -webkit-mask-image: none; mask-image: none; }
     .col-label { font-size: 22px; }

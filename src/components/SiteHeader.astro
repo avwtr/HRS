@@ -1,7 +1,6 @@
 ---
 /* The compact plate used on inner pages, with a text nav. */
 import { site, nav } from '../data/site';
-import Dropdown from './Dropdown.astro';
 
 const current = Astro.url.pathname.replace(/\/$/, '');
 ---
@@ -16,14 +15,11 @@ const current = Astro.url.pathname.replace(/\/$/, '');
   <nav class="nav" aria-label="Main">
     {nav.map((item) => {
       const here = current === item.href || current.startsWith(item.href + '/');
-      const link = (
-        <a href={item.href} class:list={['sc', { here }]} aria-current={current === item.href ? 'page' : undefined}>
+      return (
+        <a href={item.href} class:list={['bl', { here }]} aria-current={here ? 'page' : undefined}>
           {item.label}
         </a>
       );
-      return item.children ? (
-        <Dropdown id={`menu-${item.label.toLowerCase()}`} label={item.label} items={item.children}>{link}</Dropdown>
-      ) : link;
     })}
   </nav>
 </header>
@@ -41,8 +37,8 @@ const current = Astro.url.pathname.replace(/\/$/, '');
   .seal { width: 100px; height: 100px; }
 
   .nav { position: relative; display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 8px 44px; }
-  .nav > a, .nav :global(.dd-trigger) > a { position: relative; color: var(--on-field); text-decoration: none; font-size: 23px; padding: 6px 0; }
-  .nav > a::after, .nav :global(.dd-trigger) > a::after {
+  .nav a { position: relative; color: var(--on-field); text-decoration: none; font-size: 23px; padding: 6px 0; }
+  .nav a::after {
     content: "";
     position: absolute;
     left: 15%;
@@ -54,7 +50,7 @@ const current = Astro.url.pathname.replace(/\/$/, '');
     transition: opacity .8s ease;
   }
   .nav a:hover::after, .nav a:focus-visible::after, .nav a.here::after { opacity: 1; }
-  .nav > a:focus-visible, .nav :global(.dd-trigger) > a:focus-visible { outline: 2px solid var(--focus-on-field); outline-offset: 3px; }
+  .nav a:focus-visible { outline: 2px solid var(--focus-on-field); outline-offset: 3px; }
 
   @media (prefers-reduced-motion: reduce) {
     .nav a::after { transition: none; }
@@ -64,6 +60,6 @@ const current = Astro.url.pathname.replace(/\/$/, '');
     .bar { grid-template-columns: 1fr; justify-items: center; gap: 8px; }
     .side { display: none; }
     .nav { gap: 4px 22px; }
-    .nav > a, .nav :global(.dd-trigger) > a { font-size: 20px; }
+    .nav a { font-size: 20px; }
   }
 </style>
