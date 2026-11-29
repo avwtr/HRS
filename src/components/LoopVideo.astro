@@ -1,0 +1,88 @@
+---
+/*
+ * A short, silent, looping clip in the engraved frame. It plays only while on
+ * screen, has a pause button, and stays on its still frame for visitors who
+ * ask for reduced motion (or without JavaScript).
+ */
+interface Props {
+  src: string;
+  poster: string;
+  width: number;
+  height: number;
+  /** What the clip shows, for screen readers. */
+  label: string;
+}
+
+const { src, poster, width, height, label } = Astro.props;
+---
+<figure class="plate-img loop" data-loop>
+  <video src={src} poster={poster} width={width} height={height} muted loop playsinline preload="none" aria-label={label}></video>
+  <button type="button" class="toggle" aria-label="Pause the animation" hidden>
+    <svg class="i-pause" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5 3v10M11 3v10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" /></svg>
+    <svg class="i-play" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5 3.2v9.6L13 8z" fill="currentColor" /></svg>
+  </button>
+</figure>
+
+<script>
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  document.querySelectorAll<HTMLElement>('[data-loop]').forEach((fig) => {
+    const video = fig.querySelector('video')!;
+    const btn = fig.querySelector<HTMLButtonElement>('.toggle')!;
+    let paused = reduce.matches; // the visitor's choice wins
+    let visible = false;
+
+    const sync = () => {
+      if (!paused && visible) {
+        video.preload = 'auto';
+        video.play().catch(() => {});
+      } else {
+        video.pause();
+      }
+      fig.classList.toggle('is-paused', paused);
+      btn.setAttribute('aria-label', paused ? 'Play the animation' : 'Pause the animation');
+    };
+
+    btn.hidden = false;
+    btn.addEventListener('click', () => {
+      paused = !paused;
+      sync();
+    });
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      sync();
+    }).observe(fig);
+  });
+</script>
+
+<style>
+  .loop { position: relative; }
+  video { display: block; width: 100%; height: auto; background: var(--paper); }
+  .toggle {
+    position: absolute;
+    right: 14px;
+    bottom: 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    color: var(--on-field);
+    background: rgba(23, 51, 41, .55);
+    border: 0;
+    border-radius: 50%;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity .3s ease;
+  }
+  /* Show the control on hover, on focus, when paused, and always on touch screens */
+  .loop:hover .toggle, .toggle:focus-visible, .is-paused .toggle { opacity: 1; }
+  @media (hover: none) { .toggle { opacity: .85; } }
+  .toggle:hover { background: rgba(23, 51, 41, .8); }
+  .toggle:focus-visible { outline: 2px solid var(--on-field); outline-offset: 2px; }
+  /* 44px touch target around the 36px button */
+  .toggle::before { content: ""; position: absolute; inset: -4px; }
+  .i-play { display: none; }
+  .is-paused .i-play { display: block; }
+  .is-paused .i-pause { display: none; }
+</style>

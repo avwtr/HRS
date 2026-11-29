@@ -4,6 +4,7 @@ import HomeHeader from '../components/HomeHeader.astro';
 import NewsletterForm from '../components/NewsletterForm.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import EventsScroller from '../components/EventsScroller.astro';
+import LoopVideo from '../components/LoopVideo.astro';
 import { site } from '../data/site';
 ---
 <BaseLayout>
@@ -16,9 +17,13 @@ import { site } from '../data/site';
     </section>
 
     <section class="sec flip">
-      <figure class="plate-img">
-        <img src="/images/edge-of-the-sky.jpg" width="587" height="484" alt="Engraving of a traveller pushing his head through the edge of the sky to see the workings of the heavens beyond" />
-      </figure>
+      <LoopVideo
+        src="/video/edge-of-the-sky.mp4"
+        poster="/video/edge-of-the-sky-poster.jpg"
+        width={880}
+        height={728}
+        label="Animated engraving: a traveller pushes his head through the edge of the sky to see the workings of the heavens beyond"
+      />
       <p class="copy">We take our lead from the long history of inquiry into nature: natural philosophy, the open experiment, and the heterodox ideas that have so often moved science forward.</p>
     </section>
 
@@ -51,12 +56,10 @@ import { site } from '../data/site';
 
   .sec { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 4fr); gap: clamp(24px, 5.5vw, 80px); align-items: center; }
   .sec.flip { grid-template-columns: minmax(0, 4fr) minmax(0, 5fr); }
-  .sec.flip > :first-child { order: 2; }
+  .sec.flip > :global(:first-child) { order: 2; }
 
   .copy { margin: 0; font-size: 23px; line-height: 1.6; max-width: 24em; }
 
-  .plate-img { margin: 0; padding: 6px; border: 1px solid rgba(23, 51, 41, .45); background: var(--paper); }
-  .plate-img img { display: block; width: 100%; height: auto; }
 
   .ph {
     aspect-ratio: 4 / 3;
@@ -74,8 +77,8 @@ import { site } from '../data/site';
 
   @container (max-width: 760px) {
     .sec, .sec.flip { grid-template-columns: 1fr; gap: 18px; }
-    .sec.flip > :first-child { order: 0; }
+    .sec.flip > :global(:first-child) { order: 0; }
     .copy { font-size: 19px; }
-    .ph, .plate-img { max-width: 100%; }
+    .ph, .sec :global(.plate-img) { max-width: 100%; }
   }
 </style>

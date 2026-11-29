@@ -48,6 +48,10 @@ a:hover { color: var(--field); }
   outline-offset: -10px;
 }
 
+/* A picture in a thin engraved mat */
+.plate-img { margin: 0; padding: 6px; border: 1px solid rgba(23, 51, 41, .45); background: var(--paper); }
+.plate-img img { display: block; width: 100%; height: auto; }
+
 /* Crest */
 .seal { display: block; border-radius: 50%; }
 .seal img { width: 100%; height: 100%; display: block; filter: drop-shadow(0 2px 5px rgba(10, 40, 28, .22)); }
